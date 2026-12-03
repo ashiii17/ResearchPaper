@@ -1,0 +1,115 @@
+================================================================================
+SENTINEL-2 PRODUCTION BATCH 1 STATUS & BATCH 2 PREPARATION REPORT
+Project: Nationwide India Urban-Change Research (2017–2025)
+Directory: /Users/ashi/ResearchPaper/india_lulc/
+Report Path: checks/production_batch_1_completion_report.txt
+Status: Active Queue Finishing on GEE, Manifest Reconciled, Batch 2 Prepared
+================================================================================
+
+1. EXECUTIVE GEE TASK & MANIFEST STATUS
+--------------------------------------------------------------------------------
+Total Tasks Registered in Google Earth Engine ('ageless-parity-491011-n7'): 183
+
+Live Queue & Execution Breakdown:
+• Pilot Batch (5 chips x 9 years)          :  45 tasks (45 COMPLETED, 0 active, 0 failed)
+• Preliminary Test Batch (5 chips x 9 years):  45 tasks (38 COMPLETED, 2 RUNNING, 5 READY)
+• Production Batch 1 (10 chips x 9 years)  :  90 tasks (0 COMPLETED, 0 RUNNING, 90 READY)
+• Legacy Bengaluru Benchmarks              :   3 tasks (3 COMPLETED)
+--------------------------------------------------------------------------------
+TOTAL GEE TASKS                            : 183 tasks
+
+Manifest Discrepancy & Duplicate Audit:
+• Duplicate Tasks in GEE        : 0 (All task descriptions 's2_{chip_id}_{year}' are unique)
+• Manifest Integrity            : 13,500 total chip-year rows (1,500 chips x 9 years)
+• Split Assignment Preservation : 100% intact (0 split alterations across train/val/test)
+• Failed Tasks                  : 0
+• Cancelled Tasks               : 0
+
+
+2. PRODUCTION BATCH 1 CHIP SPECIFICATIONS (ALL TRAINING SPLIT)
+--------------------------------------------------------------------------------
+All 10 chips in Production Batch 1 are submitted, registered with unique GEE IDs
+(S5S2QPUEO7T3ZPITUUZUMCJB to FNLF622CFUVIXIANEE7MNQTK), and queued in GEE FIFO workers:
+
+| #  | Chip ID        | Stratum | Split | Native Tile | UTM EPSG   | Origin (x0, y1)  | Centroid (Lon, Lat)  | Built 2017 | Built 2025 | Net Growth |
+| :- | :------------- | :-----: | :---: | :---------: | :--------: | :--------------: | :------------------: | :--------: | :--------: | :--------: |
+| 1  | 45Q_r29_c31    | R       | train | 45Q         | EPSG:32645 | (333910, 2512470)| 85.4075°E, 22.6890°N | 0.00%      | 0.03%      | +0.03%     |
+| 2  | 45Q_r48_c29    | R       | train | 45Q         | EPSG:32645 | (323910, 2417470)| 85.3204°E, 21.8301°N | 0.00%      | 0.08%      | +0.08%     |
+| 3  | 43S_r157_c64   | A       | train | 43S         | EPSG:32643 | (536580, 3647060)| 75.4181°E, 32.9386°N | 4.76%      | 22.33%     | +17.57%    |
+| 4  | 44R_r142_c96   | A       | train | 44R         | EPSG:32644 | (674780, 2834360)| 82.7652°E, 25.5936°N | 19.03%     | 25.25%     | +6.22%     |
+| 5  | 44R_r112_c118  | B       | train | 44R         | EPSG:32644 | (784780, 2984360)| 83.8930°E, 26.9290°N | 52.29%     | 39.81%     | -12.47%    |
+| 6  | 44R_r127_c71   | B       | train | 44R         | EPSG:32644 | (549780, 2909360)| 81.5236°E, 26.2806°N | 20.38%     | 20.16%     | -0.22%     |
+| 7  | 43Q_r48_c32    | C       | train | 43Q         | EPSG:32643 | (338910, 2417470)| 73.4655°E, 21.8315°N | 3.06%      | 4.95%      | +1.89%     |
+| 8  | 43Q_r159_c104  | C       | train | 43Q         | EPSG:32643 | (698910, 1862470)| 76.8900°E, 16.8143°N | 7.41%      | 6.45%      | -0.96%     |
+| 9  | 43Q_r48_c52    | D       | train | 43Q         | EPSG:32643 | (438910, 2417470)| 74.4330°E, 21.8377°N | 0.01%      | 0.00%      | -0.01%     |
+| 10 | 46R_r72_c113   | D       | train | 46R         | EPSG:32646 | (759780, 3184360)| 95.6855°E, 28.7375°N | 0.00%      | 0.00%      | 0.00%      |
+
+
+3. VALIDATION AUDIT RESULTS (MEASURED LOCAL FILES)
+--------------------------------------------------------------------------------
+All downloaded rasters were audited using 'validate_full_s2.py' against multi-band labels:
+• Total Local Rasters Audited           : 83 GeoTIFFs (45 pilot + 38 full_s2/)
+• Validation Pass Rate                  : 100.0% (83 / 83 passed, 0 failures)
+• Dimensions                            : Exact 500 x 500 px (100% Match)
+• Resolution                            : Exact 10.0 m x 10.0 m (100% Match)
+• Spatial Grid Alignment                : Exact UTM transform [10, 0, x0, 0, -10, y1] (100% Match)
+• CRS Consistency                       : Native UTM zone matching label stack (100% Match)
+• Band Count & Dtype                    : 7 bands (B2..B12, n_obs), uint16 (100% Match)
+• Radiometry & Clouds                   : 0.0% all-zero reflectance, valid n_obs (100% Clean)
+• Complete Nine-Year Sequences Verified :
+  - 45R_r149_c79 (9/9 years passed, 2017–2025)
+  - 45Q_r56_c40  (9/9 years passed, 2017–2025)
+  - 44R_r148_c91 (9/9 years passed, 2017–2025)
+  - 43Q_r57_c35  (9/9 years passed, 2017–2025)
+  - 47R_r83_c7   (2/9 years downloaded & passed so far, 2 running, 5 queued)
+
+
+4. STORAGE & LOCAL DISK MANAGEMENT
+--------------------------------------------------------------------------------
+• Current Workspace Free Disk Space : 2.97 GB
+• Safety Floor Threshold            : 2.00 GB (Enforced by monitor_s2_exports.py)
+• Local Disk Safe Margin            : 0.97 GB above safety threshold
+• Full S2 Downloaded Data Size      : 101.9 MB (34 files @ ~3.00 MB/raster)
+• Projected Storage for Batch 2     : 90 rasters x 3.00 MB = ~269.8 MB (0.26 GB)
+• Projected Post-Batch 2 Free Space : ~2.70 GB (Well above 2.00 GB safety floor)
+
+
+5. PREPARED BATCH 2 CANDIDATE SPECIFICATIONS (UNSTARTED TRAINING CHIPS ONLY)
+--------------------------------------------------------------------------------
+10 additional training chips selected across all five landscape strata (2 per stratum),
+ensuring broad geographical diversity across India and native UTM zones.
+STATUS: STRICTLY UNSTARTED (NOT SUBMITTED):
+
+| #  | Chip ID        | Stratum | Split | Native Tile | UTM EPSG   | Origin (x0, y1)  | Centroid (Lon, Lat)  | Built 2017 | Built 2025 | Net Growth | Description / Region |
+| :- | :------------- | :-----: | :---: | :---------: | :--------: | :--------------: | :------------------: | :--------: | :--------: | :--------: | :------------------- |
+| 1  | 43Q_r115_c36   | A       | train | 43Q         | EPSG:32643 | (358910, 2082470)| 73.6848°E, 18.8068°N | 12.90%     | 28.92%     | +16.02%    | Maharashtra / Pune Fringe |
+| 2  | 43R_r166_c34   | A       | train | 43R         | EPSG:32643 | (364780, 2714360)| 73.6899°E, 24.5148°N | 29.11%     | 53.74%     | +24.64%    | Rajasthan / Udaipur Region |
+| 3  | 45R_r147_c50   | B       | train | 45R         | EPSG:32645 | (444780, 2809360)| 86.4759°E, 25.3775°N | 56.92%     | 58.91%     | +1.99%     | Bihar / Ganga Basin Core |
+| 4  | 44R_r130_c101  | B       | train | 44R         | EPSG:32644 | (699780, 2894360)| 83.0232°E, 26.1318°N | 20.54%     | 22.48%     | +1.94%     | Eastern UP Urban Plain |
+| 5  | 43Q_r28_c114   | C       | train | 43Q         | EPSG:32643 | (748910, 2517470)| 77.4477°E, 22.7233°N | 5.33%      | 7.31%      | +1.98%     | MP / Narmada Valley Fringe |
+| 6  | 44Q_r63_c84    | C       | train | 44Q         | EPSG:32644 | (598910, 2342470)| 81.9767°E, 21.1582°N | 6.34%      | 8.19%      | +1.85%     | Chhattisgarh / Raipur Suburb |
+| 7  | 43S_r123_c107  | D       | train | 43S         | EPSG:32643 | (751580, 3817060)| 77.7653°E, 34.4413°N | 0.00%      | 0.07%      | +0.07%     | Ladakh / Himalayan Baseline |
+| 8  | 44Q_r138_c85   | D       | train | 44Q         | EPSG:32644 | (603910, 1967470)| 82.0038°E, 17.7695°N | 0.00%      | 0.05%      | +0.05%     | AP / Eastern Ghats Baseline |
+| 9  | 44Q_r141_c2    | R       | train | 44Q         | EPSG:32644 | (188910, 1952470)| 78.0922°E, 17.6150°N | 35.41%     | 43.15%     | +7.74%     | Telangana / Hyderabad Peri-urban |
+| 10 | 43Q_r20_c40    | R       | train | 43Q         | EPSG:32643 | (378910, 2557470)| 73.8420°E, 23.0991°N | 1.91%      | 16.19%     | +14.29%    | Gujarat / Agricultural Expansion |
+
+Pre-Submission Verification:
+• All 10 candidate chips exist in 'chips.csv'.
+• All 10 candidate chips have verified physical label chips in 'labels/<chip_id>.tif'.
+• Dimensions: 500 x 500 px (100% verified).
+• Resolution: 10.0 m (100% verified).
+• Master manifest status: 'NOT_STARTED' for all 90 chip-years.
+• Submission Status: 0 tasks submitted (held for user approval).
+
+
+6. RECOMMENDED NEXT ACTION
+--------------------------------------------------------------------------------
+1. Allow the active background monitoring daemon (TaskId: task-284) to complete downloading
+   and validating the remaining active GEE tasks.
+2. Upon user approval, submit Batch 2 (10 chips x 9 years = 90 tasks) via:
+   ./india_lulc/.venv/bin/python india_lulc/export_chips_s2.py \
+     --chip-ids 43Q_r115_c36 43R_r166_c34 45R_r147_c50 44R_r130_c101 \
+                43Q_r28_c114 44Q_r63_c84 43S_r123_c107 44Q_r138_c85 \
+                44Q_r141_c2 43Q_r20_c40 \
+     --resume
+================================================================================

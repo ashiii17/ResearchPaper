@@ -48,9 +48,9 @@ class TestDataset(unittest.TestCase):
         self.assertEqual(mask.shape, (128, 128), "Mask shape must match patch size")
 
         # Check dtypes
-        self.assertEqual(str(img.dtype), "float32", "Image must be float32")
-        self.assertIn(str(tgt.dtype), ["int64", "int32"], "Target must be integer")
-        self.assertEqual(str(mask.dtype), "float32", "Mask must be float32")
+        self.assertIn(str(img.dtype), ["float32", "torch.float32"], "Image must be float32")
+        self.assertIn(str(tgt.dtype), ["int64", "int32", "torch.int64", "torch.int32"], "Target must be integer")
+        self.assertIn(str(mask.dtype), ["float32", "torch.float32"], "Mask must be float32")
 
     def test_label_values_and_ignore_mask(self):
         """Verifies target labels are strictly {0, 1, 255} and ignore mask excludes 255."""

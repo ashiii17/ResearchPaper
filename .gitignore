@@ -3,12 +3,16 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.bak
+*.bak*
+*.backup_*
 
-# Virtual environments
+# Virtual environments & IDE/Notebook metadata
 .venv/
 venv/
 ENV/
 env/
+.ipynb_checkpoints/
+anaconda_projects/
 
 # OS-generated files
 .DS_Store
@@ -24,6 +28,7 @@ tiles/
 derived/
 labels/
 pilot_s2/
+full_s2/
 cell_cache/
 *.tif
 *.tiff
@@ -35,9 +40,13 @@ cell_cache/
 *.rar
 *.7z
 
-# Symlinks and temporary directories
+# Symlinks, runtime PIDs, and temporary directories
 test_files
 scratch/
+*.pid
 
-# Execution Logs
+# Execution Logs and redundant manifest backups
 *.log
+checks/full_s2_export_manifest_backup_*.csv
+checks/full_s2_export_manifest_before_*.csv
+checks/manifest_snapshot_*.csv

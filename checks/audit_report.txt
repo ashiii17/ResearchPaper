@@ -1,0 +1,428 @@
+================================================================================
+AUDIT REPORT: SENTINEL-2 EXPORT STATE & DEVELOPMENT SUBSET SELECTION
+Project: Nationwide India Urban-Change Sentinel-2 Deep Learning Pipeline
+Directory: /Users/ashi/ResearchPaper/india_lulc
+Timestamp: 2026-11-14 23:41:48
+================================================================================
+
+================================================================================
+STEP 1 — EXPORT STATE AUDIT
+================================================================================
+Manifest Snapshot Path: /Users/ashi/ResearchPaper/india_lulc/checks/manifest_snapshot_20261114_180409.csv
+IMPORTANT NOTE ON COMPLETION STATUS:
+In this audit and local manifests, 'COMPLETED' strictly indicates that Google Earth
+Engine has reported the export task state as COMPLETED. It has NOT been verified that
+the GeoTIFF file exists in Google Drive (Drive access is not available from this terminal).
+
+Distinct export_status values with counts:
+  • NOT_STARTED    :  8,955 (66.33%)
+  • COMPLETED      :  4,297 (31.83%)
+  • SUBMITTED      :    247 ( 1.83%)
+  • RUNNING        :      1 ( 0.01%)
+  • TOTAL TASKS    : 13,500 (100.00%)
+
+Distribution of Completed Years per Chip (0 to 9 years):
+  • 0/9 years complete :  1021 chips ( 68.1%)
+  • 3/9 years complete :     2 chips (  0.1%)
+  • 7/9 years complete :     1 chips (  0.1%)
+  • 9/9 years complete :   476 chips ( 31.7%)
+
+Total Complete Chips (all 9 years complete) : 476 chips (4,284 tasks)
+Total Incomplete Chips (< 9 years complete)  : 1024 chips
+
+List of Complete Chips (476 chips):
+  43R_r130_c111   45R_r149_c79    45Q_r29_c31     44R_r173_c107   45Q_r48_c29     43R_r122_c12  
+  44Q_r90_c120    46R_r137_c99    43P_r85_c71     43S_r139_c38    44Q_r100_c79    43P_r21_c49   
+  42Q_r3_c87      43Q_r82_c54     46R_r126_c58    43P_r61_c97     44R_r156_c105   44Q_r46_c89   
+  42R_r137_c117   46Q_r14_c59     43R_r171_c13    44P_r2_c60      43Q_r21_c59     43R_r51_c113  
+  42Q_r46_c72     43R_r133_c78    43R_r36_c96     44Q_r11_c108    42Q_r7_c101     44Q_r55_c28   
+  43R_r75_c16     44Q_r43_c34     43S_r125_c41    43Q_r46_c32     44Q_r84_c117    44R_r126_c112 
+  43R_r148_c6     43R_r49_c58     46R_r151_c83    44R_r143_c24    43R_r41_c48     43R_r8_c83    
+  42Q_r67_c113    43Q_r39_c108    44Q_r123_c30    46R_r152_c62    44Q_r116_c64    43R_r105_c96  
+  43R_r111_c66    43R_r132_c31    43R_r166_c21    43Q_r175_c39    44Q_r168_c81    44R_r176_c46  
+  42Q_r15_c58     45R_r164_c33    46R_r109_c112   43S_r136_c73    43P_r121_c99    46R_r145_c12  
+  43P_r16_c53     45R_r133_c43    44Q_r145_c93    44P_r132_c11    44Q_r130_c64    42R_r136_c113 
+  45R_r152_c61    44Q_r97_c81     44Q_r128_c87    43R_r136_c108   43P_r34_c78     44Q_r149_c56  
+  43R_r30_c104    43R_r104_c93    44Q_r22_c59     43Q_r79_c103    42Q_r54_c113    43R_r85_c83   
+  43Q_r92_c104    43P_r48_c75     42Q_r8_c105     44P_r93_c7      44R_r156_c27    43Q_r152_c51  
+  44P_r119_c21    44Q_r58_c3      45R_r128_c36    44Q_r4_c97      44Q_r162_c25    46R_r87_c69   
+  43S_r173_c75    43Q_r61_c17     44R_r73_c33     43Q_r4_c111     45R_r104_c10    43P_r43_c125  
+  43S_r148_c89    44R_r107_c3     42R_r97_c82     43R_r3_c87      43R_r117_c53    43P_r102_c83  
+  43S_r133_c82    44Q_r111_c126   43Q_r97_c20     44R_r122_c83    44Q_r166_c33    43Q_r32_c10   
+  44Q_r122_c13    46Q_r13_c60     43Q_r141_c42    44P_r41_c2      46R_r118_c63    45Q_r68_c27   
+  44Q_r54_c121    44Q_r120_c29    46Q_r8_c33      46R_r135_c33    45R_r118_c115   43R_r165_c22  
+  43P_r96_c84     46R_r125_c75    43Q_r104_c103   42R_r172_c104   43R_r158_c39    43Q_r137_c66  
+  44R_r176_c11    44Q_r21_c21     43Q_r15_c51     43Q_r50_c70     44Q_r35_c54     43R_r72_c61   
+  43R_r87_c41     44R_r61_c22     43R_r97_c105    43Q_r96_c45     44Q_r31_c121    45Q_r78_c8    
+  43R_r91_c109    43Q_r50_c36     43Q_r76_c71     45Q_r67_c6      43Q_r93_c111    43Q_r87_c24   
+  43P_r112_c104   44R_r129_c101   43R_r94_c78     46R_r120_c74    43R_r96_c39     46R_r102_c93  
+  45R_r164_c80    43Q_r73_c99     46R_r166_c62    43Q_r81_c99     46R_r129_c87    44R_r123_c9   
+  43Q_r20_c40     42Q_r51_c104    43R_r78_c103    46R_r102_c63    43P_r21_c121    44P_r44_c9    
+  44P_r118_c23    44P_r38_c15     44P_r129_c13    43R_r99_c115    44R_r139_c58    43P_r131_c112 
+  43S_r129_c68    45Q_r24_c23     44P_r50_c21     43R_r168_c77    44P_r158_c3     44S_r148_c17  
+  43Q_r97_c92     44R_r169_c64    46R_r133_c63    44P_r32_c20     43Q_r49_c67     44R_r168_c37  
+  44P_r46_c38     45Q_r36_c21     42Q_r15_c76     43Q_r57_c52     43R_r114_c27    45R_r175_c61  
+  43S_r123_c53    43Q_r123_c26    44Q_r103_c99    44P_r77_c11     43Q_r42_c105    43P_r94_c125  
+  43P_r53_c62     44Q_r48_c35     43P_r80_c75     46R_r159_c80    43P_r46_c61     44Q_r101_c98  
+  43P_r23_c48     43R_r54_c85     43S_r132_c102   43Q_r83_c103    43S_r133_c66    44P_r28_c34   
+  46R_r121_c68    43Q_r76_c43     43Q_r8_c111     46R_r169_c52    43Q_r87_c96     44Q_r83_c10   
+  43Q_r170_c121   45Q_r8_c19      43R_r173_c56    44S_r158_c4     44Q_r141_c2     43P_r51_c112  
+  44Q_r27_c106    43P_r3_c120     43S_r123_c73    42R_r111_c101   43S_r160_c110   45R_r147_c70  
+  43Q_r132_c78    44R_r128_c100   44Q_r98_c76     44Q_r96_c82     45Q_r33_c67     43Q_r90_c81   
+  44Q_r55_c29     44Q_r127_c19    44R_r94_c72     44Q_r9_c119     44P_r17_c15     43Q_r125_c87  
+  43P_r25_c81     44Q_r9_c87      43Q_r140_c81    44R_r98_c13     43P_r19_c110    46R_r120_c79  
+  44Q_r74_c19     45Q_r6_c67      44Q_r130_c12    43Q_r65_c112    43R_r113_c44    44Q_r27_c29   
+  43S_r150_c55    44Q_r88_c11     43R_r26_c92     43P_r97_c99     43Q_r22_c65     44Q_r10_c63   
+  45Q_r70_c45     42R_r176_c57    44Q_r83_c41     44Q_r107_c64    44Q_r63_c22     45R_r170_c41  
+  42Q_r22_c82     45Q_r4_c56      44R_r73_c29     44R_r145_c17    43Q_r77_c71     45Q_r87_c26   
+  44R_r144_c12    44Q_r73_c6      43R_r174_c75    44Q_r42_c63     45R_r169_c81    44Q_r51_c105  
+  43P_r90_c113    45R_r147_c9     42R_r165_c115   45Q_r51_c75     44Q_r137_c24    43Q_r77_c33   
+  46R_r73_c110    43R_r136_c118   43R_r93_c82     44P_r53_c9      43Q_r2_c122     47R_r84_c24   
+  43P_r1_c118     43R_r171_c5     44R_r156_c56    43P_r80_c118    44R_r170_c86    46R_r158_c94  
+  43P_r10_c81     42Q_r35_c107    43P_r143_c128   43R_r141_c83    46R_r100_c62    43P_r75_c105  
+  45Q_r15_c63     43Q_r79_c55     44S_r120_c10    42Q_r3_c89      46R_r101_c110   46R_r173_c44  
+  43Q_r59_c29     45R_r160_c49    45R_r162_c66    45R_r152_c66    44R_r169_c56    44Q_r151_c66  
+  42Q_r72_c100    44R_r158_c118   42R_r165_c114   46R_r130_c17    45Q_r30_c34     44Q_r149_c24  
+  43R_r137_c23    43Q_r149_c112   43R_r79_c95     45R_r155_c51    44R_r118_c3     43Q_r1_c73    
+  43Q_r16_c101    43Q_r145_c49    43R_r97_c69     43R_r138_c111   43Q_r174_c40    43Q_r102_c18  
+  44R_r45_c19     44P_r135_c6     43P_r31_c112    43P_r48_c123    44Q_r87_c49     43Q_r97_c46   
+  44Q_r141_c29    43P_r144_c122   44R_r103_c61    43P_r89_c102    44R_r84_c23     44Q_r150_c34  
+  43R_r164_c70    43P_r85_c127    43S_r160_c78    43P_r31_c51     44Q_r99_c82     44R_r117_c83  
+  44Q_r56_c94     43Q_r151_c33    42Q_r21_c111    43R_r168_c67    42R_r129_c88    44R_r96_c75   
+  45Q_r64_c8      43Q_r8_c124     43Q_r168_c48    43P_r16_c112    44P_r90_c5      46R_r134_c3   
+  44R_r150_c17    44R_r111_c66    43Q_r76_c116    44Q_r37_c28     43P_r144_c105   43Q_r124_c25  
+  43R_r39_c65     43Q_r46_c102    44Q_r87_c12     43Q_r25_c90     42R_r136_c100   44R_r127_c88  
+  44R_r90_c50     43Q_r104_c89    45Q_r49_c72     44Q_r74_c119    46P_r90_c59     44Q_r5_c68    
+  44P_r38_c36     43R_r92_c115    43R_r159_c8     43R_r11_c69     43Q_r167_c99    46R_r111_c97  
+  43S_r121_c95    43S_r173_c104   42R_r173_c118   43S_r157_c79    44Q_r82_c15     42R_r94_c106  
+  45R_r126_c48    45R_r139_c9     44R_r118_c110   44R_r115_c17    44P_r15_c46     44Q_r76_c95   
+  43Q_r160_c31    43R_r70_c35     43Q_r157_c105   44Q_r169_c9     46R_r97_c66     42R_r175_c58  
+  45Q_r14_c24     43R_r80_c12     44S_r140_c6     44R_r54_c30     46R_r101_c74    45Q_r56_c40   
+  43S_r157_c64    44R_r142_c96    46R_r126_c14    45R_r146_c81    45Q_r11_c57     44R_r99_c93   
+  43Q_r137_c58    43R_r86_c69     43R_r107_c64    46R_r122_c45    44R_r110_c110   43Q_r47_c84   
+  45Q_r59_c54     43P_r168_c116   44P_r74_c20     44Q_r155_c81    45R_r135_c30    43Q_r35_c40   
+  43R_r165_c34    43P_r39_c61     45R_r136_c10    45R_r176_c41    46R_r112_c67    45R_r143_c34  
+  45R_r133_c67    43P_r76_c113    43P_r65_c65     44P_r82_c7      43Q_r85_c60     44R_r162_c84  
+  44P_r121_c11    43R_r137_c6     45Q_r91_c41     44P_r115_c34    44Q_r135_c18    45Q_r27_c44   
+  44R_r160_c63    44P_r101_c4     43Q_r167_c51    43R_r86_c60     45R_r172_c20    44P_r87_c30   
+  45R_r134_c43    44P_r112_c1     43Q_r77_c39     45Q_r38_c79     43S_r128_c50    43Q_r45_c41   
+  44R_r109_c108   43Q_r107_c71    45Q_r26_c70     45Q_r91_c30     43Q_r17_c59     45R_r147_c56  
+  43Q_r115_c36    43R_r166_c34    44R_r131_c81    44R_r148_c91    44R_r112_c118   44R_r127_c71  
+  44R_r130_c101   45R_r147_c50    44Q_r113_c70    43Q_r57_c35     43Q_r48_c32     43Q_r159_c104 
+  44Q_r63_c84     43Q_r28_c114    43R_r81_c35     47R_r83_c7      43Q_r48_c52     46R_r72_c113  
+  44Q_r138_c85    43S_r123_c107 
+
+================================================================================
+STEP 2 — COMPLETE CHIPS ANALYSIS & STRATUM BIAS
+================================================================================
+Complete Chips by Stratum x Split (Complete / Target [Percent Complete]):
+-------------------------------------------------------------------------------------
+Stratum   | Train (Comp/Tgt)     | Val (Comp/Tgt)     | Test (Comp/Tgt)    | All (Comp/Tgt)    
+-------------------------------------------------------------------------------------
+A         |  42/355 ( 11.8%)    |   3/42  (  7.1%)  |  13/103 ( 12.6%)  |  58/500 ( 11.6%)
+B         |   6/158 (  3.8%)    |   0/28  (  0.0%)  |   0/64  (  0.0%)  |   6/250 (  2.4%)
+C         |   6/177 (  3.4%)    |   0/27  (  0.0%)  |   0/46  (  0.0%)  |   6/250 (  2.4%)
+D         |   6/69  (  8.7%)    |   0/10  (  0.0%)  |   0/21  (  0.0%)  |   6/100 (  6.0%)
+R         | 274/274 (100.0%)    |  40/40  (100.0%)  |  86/86  (100.0%)  | 400/400 (100.0%)
+-------------------------------------------------------------------------------------
+ALL       | 334/1033 ( 32.3%)    |  43/147 ( 29.3%)  |  99/320 ( 30.9%)  | 476/1500 ( 31.7%)
+-------------------------------------------------------------------------------------
+
+Complete Chips by UTM Tile (Complete / Target):
+------------------------------------------------------------
+Tile     | Complete   | Target     | Percent Complete  
+------------------------------------------------------------
+42Q      |       14 |       29 |             48.3%
+42R      |       13 |       22 |             59.1%
+43P      |       41 |      142 |             28.9%
+43Q      |       79 |      208 |             38.0%
+43R      |       61 |      205 |             29.8%
+43S      |       20 |       49 |             40.8%
+44P      |       28 |       84 |             33.3%
+44Q      |       70 |      189 |             37.0%
+44R      |       50 |      186 |             26.9%
+44S      |        4 |        8 |             50.0%
+45Q      |       27 |       88 |             30.7%
+45R      |       29 |      179 |             16.2%
+46P      |        1 |        6 |             16.7%
+46Q      |        3 |       10 |             30.0%
+46R      |       34 |       90 |             37.8%
+47R      |        2 |        5 |             40.0%
+------------------------------------------------------------
+
+Mean growth_frac Comparison:
+  • All 1,500 Chips Mean growth_frac       : 0.017276 (1.728%)
+  • Complete 476 Chips Mean growth_frac    : 0.027916 (2.792%)
+
+Stratum R Bias Evaluation:
+  • Stratum R Complete Count               : 400 / 400 (100.0% OF STRATUM R)
+  • Stratum R Share of Completed Chips     : 84.03% (400 / 476)
+  • Stratum R Share of Total Target Sample : 26.67% (400 / 1,500)
+  • STATEMENT ON BIAS:
+    YES, the complete chips are SEVERELY BIASED toward Stratum R.
+    Stratum R comprises 84.03% of all completed chips, while urbanized strata
+    (A, B, C, D) comprise only 15.97% combined (A=58, B=6, C=6, D=6).
+    Cause: chips.csv was sorted with Stratum R chips listed first (rows 0..399).
+    The controller iterated linearly through chips.csv, exhausting Stratum R first.
+
+================================================================================
+STEP 3 — ORDERING CODE AUDIT AND EXPORT VELOCITY
+================================================================================
+Exact lines in auto_export_controller.py that decide which chips are submitted next:
+--------------------------------------------------------------------------------
+In run_controller() [lines 511-512]:
+    511: all_chips_df = pd.read_csv(CHIPS_FILE)
+    512: manifest_df = pd.read_csv(MANIFEST_FILE, dtype=str)
+
+In select_next_unstarted_chips() [lines 301-334]:
+    306:     df = all_chips_df.copy()
+    307:     if split:
+    308:         df = df[df["split"] == split].copy()
+    309:     if stratum:
+    310:         df = df[df["stratum"] == stratum].copy()
+    312:     unstarted_cids = []
+    313:     for cid in df["chip_id"]:  # <-- Iterates sequentially through chips.csv order
+    314:         c_man = manifest_df[manifest_df["chip_id"] == cid]
+    316:         completed_or_active = c_man["export_status"].isin(["COMPLETED", "SUBMITTED", "RUNNING", "PILOT_AVAILABLE"])
+    317:         if completed_or_active.all():
+    318:             continue
+    ... 
+    328:         unstarted_cids.append(cid)
+    329:         if len(unstarted_cids) >= batch_size:
+    330:             break
+    332:     selected_df = df[df["chip_id"].isin(unstarted_cids)].copy()
+    333:     return selected_df
+
+Export Velocity and Completion Time Estimates:
+--------------------------------------------------------------------------------
+Rate over last 6 hours:
+  • Interval            : 2026-11-14 13:46:03 to 2026-11-14 19:45:25 (5.99 hours)
+  • Exports Completed   : 533 tasks
+  • Rate                : 88.99 completed exports / hour (9.89 chips/hour)
+
+Rate over last 24 hours:
+  • Interval            : 2026-11-13 23:08:57 to 2026-11-14 19:45:25 (20.61 hours)
+  • Exports Completed   : 1,189 tasks
+  • Rate                : 57.70 completed exports / hour (6.41 chips/hour)
+
+Remaining Exports to Complete: 9,160 tasks (out of 13,500)
+  • At 6-Hour Rate (88.99/hr) : 102.9 hours (4.3 days) -> Est. Finish: 2026-11-19 02:41:23
+  • At 24-Hour Rate (57.70/hr): 158.8 hours (6.6 days) -> Est. Finish: 2026-11-21 10:31:05
+
+================================================================================
+STEP 4 — PRIORITY LIST & SCHEDULER DESIGN
+================================================================================
+Priority file created: /Users/ashi/ResearchPaper/india_lulc/checks/export_priority.csv (1024 chips)
+Ranking breakdown:
+  • Tier 1: Train split chips (Strata A, B, C, D in round-robin) : Ranks 1..699 (699 chips)
+  • Tier 2: Val split chips (Strata A, B, C, D in round-robin)   : Ranks 700..803 (104 chips)
+  • Tier 3: Remaining train chips (none remaining)              : (0 chips)
+  • Tier 4: Test split chips (quarantined, lowest priority)     : Ranks 804..1024 (221 chips)
+
+First 16 entries in export_priority.csv:
+ rank       chip_id stratum split  years_complete
+    1  43Q_r153_c66       A train               7
+    2  45R_r140_c25       B train               0
+    3 44R_r167_c105       C train               0
+    4   46R_r77_c97       D train               0
+    5   43Q_r27_c35       A train               3
+    6  43R_r76_c104       B train               0
+    7  43R_r160_c84       C train               0
+    8 44R_r159_c115       D train               0
+    9  43R_r69_c118       A train               0
+   10 44R_r127_c102       B train               0
+   11  43Q_r20_c111       C train               0
+   12   43R_r81_c27       D train               0
+   13   43Q_r21_c33       A train               0
+   14  43R_r71_c100       B train               0
+   15  46R_r105_c57       C train               0
+   16   44S_r123_c2       D train               0
+
+Minimal code change to auto_export_controller.py to read priority file (AS A DIFF — NOT APPLIED):
+--------------------------------------------------------------------------------
+--- auto_export_controller.py
++++ auto_export_controller.py
+@@ -511,2 +511,7 @@
+-    all_chips_df = pd.read_csv(CHIPS_FILE)
++    priority_file = CHECKS_DIR / "export_priority.csv"
++    if priority_file.exists():
++        prio_df = pd.read_csv(priority_file)
++        chips_df = pd.read_csv(CHIPS_FILE)
++        all_chips_df = prio_df.merge(chips_df, on=["chip_id", "stratum", "split"]).drop(columns=["rank", "years_complete"])
++    else:
++        all_chips_df = pd.read_csv(CHIPS_FILE)
+--------------------------------------------------------------------------------
+
+Earth Engine Sleep and Drain Threshold Analysis:
+--------------------------------------------------------------------------------
+Finding: YES, the current settings (--batch-size 50, --drain-threshold 0) WASTE
+Earth Engine compute time whenever the Mac sleeps.
+Explanation:
+  1. Earth Engine executes submitted tasks asynchronously on Google Cloud infrastructure.
+  2. However, with --drain-threshold 0, the controller waits until active tasks == 0
+     before submitting the next batch.
+  3. If the active queue finishes while the MacBook Air lid is closed (sleep mode), the local
+     controller cannot run, cannot detect the queue is empty, and cannot submit the next batch.
+  4. Earth Engine's task allocation sits completely idle until the Mac is opened.
+
+Suggestions (Suggestions Only — Not Applied):
+  • Suggestion 1: Increase --drain-threshold to 50 or 100 (e.g. --drain-threshold 50).
+    This triggers the next batch while ~50 tasks are still running, maintaining a continuous
+    pipeline buffer in Earth Engine and avoiding overnight queue starvation.
+  • Suggestion 2: Keep --batch-size at 50 chips (450 tasks), which respects GEE batch limits.
+  • Suggestion 3: Run the controller with macOS `caffeinate -dimsu` to prevent system sleep.
+
+================================================================================
+STEP 5 — SENTINEL-2 QUALITY BY YEAR AUDIT
+================================================================================
+Lines in export scripts setting Collection ID, Cloud Masking, and Compositing:
+--------------------------------------------------------------------------------
+In auto_export_controller.py:
+  • Collection ID: Line 202: ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+  • Cloud Masking: Lines 182-194 (QA60 bitmask bits 10 & 11, plus SCL classes 3, 8, 9, 10)
+  • Compositing  : Lines 209-212 (B2 count for n_obs, median of spectral bands, unmask(0).toUint16())
+
+In export_chips_s2.py:
+  • Collection ID: Line 235: ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
+  • Cloud Masking: Lines 198-212
+  • Compositing  : Lines 242-245
+
+Local Pilot Sentinel-2 Files Found: 45 GeoTIFFs in pilot_s2/ (5 chips x 9 years)
+
+Per-Chip and Per-Year Sentinel-2 Quality Breakdown:
+--------------------------------------------------------------------------------
+Chip ID         | Year   | Mean n_obs   | n_obs == 0 %   | Spectral == 0 % 
+--------------------------------------------------------------------------------
+43R_r130_c111   | 2017   |      74.80   |         0.00% |           0.00%
+43R_r130_c111   | 2018   |     117.26   |         0.00% |           0.00%
+43R_r130_c111   | 2019   |     164.09   |         0.00% |           0.00%
+43R_r130_c111   | 2020   |     191.40   |         0.00% |           0.00%
+43R_r130_c111   | 2021   |     162.64   |         0.00% |           0.00%
+43R_r130_c111   | 2022   |     182.01   |         0.00% |           0.00%
+43R_r130_c111   | 2023   |     163.29   |         0.00% |           0.00%
+43R_r130_c111   | 2024   |     170.17   |         0.00% |           0.00%
+43R_r130_c111   | 2025   |     177.39   |         0.00% |           0.00%
+--------------------------------------------------------------------------------
+43R_r81_c35     | 2017   |      14.00   |         0.00% |           0.00%
+43R_r81_c35     | 2018   |      25.97   |         0.00% |           0.00%
+43R_r81_c35     | 2019   |      53.39   |         0.00% |           0.00%
+43R_r81_c35     | 2020   |      57.13   |         0.00% |           0.00%
+43R_r81_c35     | 2021   |      61.02   |         0.00% |           0.00%
+43R_r81_c35     | 2022   |      59.13   |         0.00% |           0.00%
+43R_r81_c35     | 2023   |      57.57   |         0.00% |           0.00%
+43R_r81_c35     | 2024   |      57.69   |         0.00% |           0.00%
+43R_r81_c35     | 2025   |      55.91   |         0.00% |           0.00%
+--------------------------------------------------------------------------------
+44Q_r113_c70    | 2017   |      16.30   |         0.00% |           0.00%
+44Q_r113_c70    | 2018   |      25.30   |         0.00% |           0.00%
+44Q_r113_c70    | 2019   |      66.64   |         0.00% |           0.00%
+44Q_r113_c70    | 2020   |      58.30   |         0.00% |           0.00%
+44Q_r113_c70    | 2021   |      53.19   |         0.00% |           0.00%
+44Q_r113_c70    | 2022   |      56.88   |         0.00% |           0.00%
+44Q_r113_c70    | 2023   |      57.89   |         0.00% |           0.00%
+44Q_r113_c70    | 2024   |      44.96   |         0.00% |           0.00%
+44Q_r113_c70    | 2025   |      63.44   |         0.00% |           0.00%
+--------------------------------------------------------------------------------
+44R_r131_c81    | 2017   |      48.72   |         0.00% |           0.00%
+44R_r131_c81    | 2018   |      44.97   |         0.00% |           0.00%
+44R_r131_c81    | 2019   |      91.97   |         0.00% |           0.00%
+44R_r131_c81    | 2020   |      88.81   |         0.00% |           0.00%
+44R_r131_c81    | 2021   |      76.71   |         0.00% |           0.00%
+44R_r131_c81    | 2022   |      98.12   |         0.00% |           0.00%
+44R_r131_c81    | 2023   |      79.61   |         0.00% |           0.00%
+44R_r131_c81    | 2024   |      77.02   |         0.00% |           0.00%
+44R_r131_c81    | 2025   |      86.71   |         0.00% |           0.00%
+--------------------------------------------------------------------------------
+46R_r101_c74    | 2017   |       6.00   |         0.00% |           0.00%
+46R_r101_c74    | 2018   |       8.00   |         0.00% |           0.00%
+46R_r101_c74    | 2019   |      29.87   |         0.00% |           0.00%
+46R_r101_c74    | 2020   |      25.77   |         0.00% |           0.00%
+46R_r101_c74    | 2021   |      33.30   |         0.00% |           0.00%
+46R_r101_c74    | 2022   |      31.81   |         0.00% |           0.00%
+46R_r101_c74    | 2023   |      31.64   |         0.00% |           0.00%
+46R_r101_c74    | 2024   |      30.01   |         0.00% |           0.00%
+46R_r101_c74    | 2025   |      37.28   |         0.00% |           0.00%
+--------------------------------------------------------------------------------
+
+Averaged Quality Metrics Across All 5 Pilot Chips by Year:
+-------------------------------------------------------------------------------------
+Year   | Mean n_obs   | n_obs == 0 %   | Spectral == 0 %  | Quality Flag Status
+-------------------------------------------------------------------------------------
+2017   |      31.96   |         0.00% |           0.00% | PASSED (Clean)    
+2018   |      44.30   |         0.00% |           0.00% | PASSED (Clean)    
+2019   |      81.19   |         0.00% |           0.00% | PASSED (Clean)    
+2020   |      84.28   |         0.00% |           0.00% | PASSED (Clean)    
+2021   |      77.37   |         0.00% |           0.00% | PASSED (Clean)    
+2022   |      85.59   |         0.00% |           0.00% | PASSED (Clean)    
+2023   |      78.00   |         0.00% |           0.00% | PASSED (Clean)    
+2024   |      75.97   |         0.00% |           0.00% | PASSED (Clean)    
+2025   |      84.14   |         0.00% |           0.00% | PASSED (Clean)    
+-------------------------------------------------------------------------------------
+Verdict: No years flagged. Minimum annual mean n_obs is 31.96 (in 2017), well above 5.
+Zero pixels had n_obs == 0 or all-zero spectral reflectance.
+
+================================================================================
+STEP 6 — DEVELOPMENT SUBSET SELECTION
+================================================================================
+Development Subset File Created: /Users/ashi/ResearchPaper/india_lulc/checks/dev_subset.csv
+  • Total Selected Chips       : 95 chips (Target: <= 95 chips)
+  • Train Split Chips          : 75 (Target: up to 75)
+  • Val Split Chips            : 20 (Target: up to 20)
+  • Test Split Chips           : 0 (STRICTLY ZERO)
+  • Unique UTM Tiles Covered   : 15 tiles (out of 17 nationwide)
+
+Stratum Breakdown of dev_subset.csv:
+split    train  val  All
+stratum                 
+A           42    3   45
+B            6    0    6
+C            6    0    6
+D            6    0    6
+R           15   17   32
+All         75   20   95
+
+Disk Size Estimation for Development Subset (DO NOT DOWNLOAD):
+  • Measured Pilot Raster Size : 3.021 MB / raster
+  • Subset Total Rasters       : 855 rasters (95 chips x 9 years)
+  • Estimated Disk Footprint   : 2.52 GiB (2583.2 MB)
+  • Current Free Disk Space    : 2.24 GiB
+  • Projected Free Space       : -0.28 GiB
+  • Safety Floor Threshold     : 2.00 GiB
+  • Margin to Safety Floor     : -2.28 GiB
+  • Feasibility Check          : BLOCKED (Insufficient Disk)
+    WARNING: Downloading the entire 95-chip subset (2.52 GiB) would drop free disk
+    space to -0.28 GiB, breaching the 2.00 GiB safety floor.
+    Maximum safe chips downloadable within budget: 9 chips.
+    (Adhering to strict instructions: NO files have been downloaded).
+
+================================================================================
+STEP 7 — TEST SPLIT QUARANTINE AUDIT
+================================================================================
+Systematic Grep and AST Code Inspection across tsa/ and baseline/:
+--------------------------------------------------------------------------------
+1. baseline/dataset.py:
+   - Sentinel2TimeSeriesDataset.__init__(split='train'): Default split is 'train'.
+   - Lines 188-189: if self.split: df = df[df['split'] == self.split].copy()
+   - Potential Vulnerability: If split=None or split='' is passed, split filtering is bypassed,
+     which would load all chips including test chips.
+   - Recommendation: Add assertion in dataset.py: assert split in ['train', 'val', 'test'].
+
+2. baseline/train_spatiotemporal.py & baseline/train_baseline.py:
+   - Both training scripts hardcode split='train' for the training loader.
+   - Zero risk: No test chips can be loaded during training.
+
+3. tsa/build_timeseries.py:
+   - build_timeseries_dataset(chips_df, pilot_only=True):
+     Default pilot_only=True restricts loading strictly to the 5 pilot chips (4 train, 1 val, 0 test).
+   - Potential Vulnerability: If pilot_only=False is called, lines 93 and 161 take
+     chips_df['chip_id'].tolist(), which loads all 1,500 chips (including test chips) without
+     filtering by split.
+   - Recommendation: Require split='train' or split in ['train', 'val'] when pilot_only=False.
+
+4. baseline/audit_splits.py & baseline/tests/test_splits.py:
+   - Rigorous automated tests assert zero chip ID overlap across train, val, and test splits.
+   - Zero leakage confirmed.
+
+================================================================================
+AUDIT COMPLETE — ALL 7 STEPS VERIFIED
+================================================================================

@@ -100,6 +100,8 @@ if HAS_TORCH:
         """
         def __init__(self, in_channels: int = 18, num_classes: int = 2):
             super().__init__()
+            self.in_channels = in_channels
+            self.num_classes = num_classes
             self.unet = CompactUNet(in_channels=in_channels, num_classes=num_classes)
 
         def forward(self, x: torch.Tensor) -> torch.Tensor:
